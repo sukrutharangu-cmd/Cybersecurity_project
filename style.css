@@ -1,0 +1,252 @@
+/* Reset & Theme Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+header h1 span {
+    color: #3b82f6;
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+header p {
+    color: #64748b;
+    margin-top: 5px;
+}
+
+/* App Architecture */
+.app-box {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    padding: 40px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+}
+
+.badge {
+    font-size: 0.75rem;
+    color: #64748b;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+/* Input Form Elements */
+textarea, select, input[type="text"] {
+    width: 100%;
+    background: #090d16;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 14px;
+    color: #f8fafc;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+textarea {
+    height: 180px;
+    resize: none;
+    line-height: 1.6;
+}
+
+textarea:focus, select:focus, input[type="text"]:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Code layout for output text */
+#outputText {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    color: #38bdf8;
+    background: #05070f;
+}
+
+/* Drag/Drop & Upload Area */
+.file-zone {
+    border: 2px dashed #1e293b;
+    border-radius: 12px;
+    text-align: center;
+    padding: 12px;
+    transition: background 0.2s;
+}
+
+.file-zone:hover {
+    background: rgba(59, 130, 246, 0.02);
+    border-color: #3b82f6;
+}
+
+.file-label input {
+    display: none;
+}
+
+.file-label {
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.config-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+}
+
+/* Key Security Strength Meter */
+.strength-container {
+    background: rgba(255,255,255,0.02);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #1e293b;
+}
+
+.strength-text {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+
+.strength-bar {
+    height: 6px;
+    background: #1e293b;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#strengthProgress {
+    height: 100%;
+    width: 25%;
+    background: #ef4444;
+    transition: all 0.3s ease;
+}
+
+/* Custom Interactive Buttons */
+.btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.btn {
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-encrypt { background: #3b82f6; color: white; }
+.btn-encrypt:hover { background: #2563eb; transform: translateY(-1px); }
+
+.btn-decrypt { background: #1e293b; color: #f1f5f9; border: 1px solid #334155; }
+.btn-decrypt:hover { background: #334155; }
+
+.btn-copy { background: #0f172a; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.2); }
+.btn-copy:hover { background: rgba(56, 189, 248, 0.1); }
+
+.btn-download { background: #10b981; color: white; }
+.btn-download:hover { background: #059669; }
+
+/* Interactive Audit Log Panel */
+.history-section {
+    margin-top: auto;
+    border-top: 1px solid #1e293b;
+    padding-top: 16px;
+}
+
+.history-log {
+    height: 110px;
+    overflow-y: auto;
+    background: #05070f;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.empty-log {
+    color: #475569;
+    font-size: 0.8rem;
+    text-align: center;
+    margin-top: 35px;
+}
+
+.log-item {
+    font-size: 0.75rem;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.02);
+    border-left: 3px solid #3b82f6;
+    display: flex;
+    justify-content: space-between;
+}
+
+.log-item.decrypt { border-left-color: #e2e8f0; }
+.log-time { color: #475569; }
+
+/* Responsive Layer */
+@media (max-width: 900px) {
+    .app-box { grid-template-columns: 1fr; gap: 30px; padding: 20px; }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoVault Pro | Advanced Encryption Suite</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Crypto<span>Vault</span> Pro</h1>
+            <p>Enterprise-grade local text encryption suite</p>
+        </header>
+
+        <main class="app-box">
+            <section class="panel input-panel">
+                <div class="group">
+                    <div class="label-row">
+                        <label for="inputText">Input Text</label>
+                        <span id="charCount" class="badge">0 chars</span>
+                    </div>
+                    <textarea id="inputText" placeholder="Type, paste, or upload a file..."></textarea>
+                </div>
+
+                <div class="file-zone">
+                    <label class="file-label">
+                        <input type="file" id="fileInput" accept=".txt">
+                        <span>📁 Upload .txt file</span>
+                    </label>
+                </div>
+
+                <div class="config-grid">
+                    <div class="group">
+                        <label for="algoSelect">Algorithm</label>
+                        <select id="algoSelect">
+                            <option value="caesar">Caesar Cipher (Basic)</option>
+                            <option value="vigenere">Vigenère Cipher (Polyalphabetic)</option>
+                            <option value="base64">Base64 (Encoding Only)</option>
+                        </select>
+                    </div>
+
+                    <div class="group" id="keyGroup">
+                        <label id="keyLabel" for="secretKey">Secret Key</label>
+                        <input type="text" id="secretKey" value="3" placeholder="Enter key...">
+                    </div>
+                </div>
+
+                <div class="strength-container" id="strengthContainer">
+                    <div class="strength-text">Key Strength: <span id="strengthLabel">Weak</span></div>
+                    <div class="strength-bar"><div id="strengthProgress"></div></div>
+                </div>
+                
+                <div class="btn-group">
+                    <button id="encryptBtn" class="btn btn-encrypt">Secure Encrypt</button>
+                    <button id="decryptBtn" class="btn btn-decrypt">Decrypt Message</button>
+                </div>
+            </section>
+
+            <section class="panel output-panel">
+                <div class="group">
+                    <label for="outputText">Secure Output</label>
+                    <textarea id="outputText" readonly placeholder="Output payload will appear here..."></textarea>
+                </div>
+                
+                <div class="btn-group">
+                    <button id="copyBtn" class="btn btn-copy">Copy Text</button>
+                    <button id="downloadBtn" class="btn btn-download">Download .txt</button>
+                </div>
+
+                <div class="history-section">
+                    <label>Session Audit Log</label>
+                    <div id="historyLog" class="history-log">
+                        <div class="empty-log">No recent operations</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
